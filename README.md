@@ -30,6 +30,10 @@ npm run android:debug
 
 生成文件位于 `android/app/build/outputs/apk/debug/app-debug.apk`。
 
+### 免 Android Studio 构建
+
+推送到 GitHub 的 `main` 分支后，会自动执行 **Build Android APK**。打开仓库的 **Actions**，进入最新一次成功运行，在页面底部的 **Artifacts** 下载 `heart-universe-debug-apk`，解压后即可得到 `app-debug.apk` 并安装到安卓手机。
+
 所有用户新增内容保存在浏览器的 `localStorage` 中；清除浏览器站点数据会一并清除这些内容。
 
 ## JSON 导入示例
