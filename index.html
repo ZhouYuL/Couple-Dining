@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8f7" />
+    <title>心动小宇宙</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E♡%3C/text%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen active" id="home-screen" aria-label="首页">
+        <header class="hero">
+          <p class="eyebrow">FOR TWO, OFFLINE ONLY</p>
+          <h1>心动小宇宙<span>♡</span></h1>
+          <p class="hero-copy">把今晚的一点点时间，留给彼此。</p>
+        </header>
+
+        <div class="today-note">
+          <span class="spark">✦</span>
+          <p>没有标准答案，只有此刻的你们。</p>
+        </div>
+
+        <nav class="game-menu" aria-label="游戏选择">
+          <button class="game-card truth-card" data-go="truth-screen">
+            <span class="game-icon">◉</span>
+            <span class="game-text"><b>情侣真心话</b><small>转一转，聊点真的</small></span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="game-card cards-card" data-go="cards-screen">
+            <span class="game-icon">✦</span>
+            <span class="game-text"><b>情侣卡牌</b><small>一起完成一个小挑战</small></span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="game-card chess-card" data-go="chess-screen">
+            <span class="game-icon">✈</span>
+            <span class="game-text"><b>情侣飞行棋</b><small>掷骰子，抵达同一片星空</small></span>
+            <span class="arrow">→</span>
+          </button>
+        </nav>
+
+        <button class="content-entry" data-go="library-screen">
+          <span>⌘</span> 内容库 <small>添加属于你们的题目</small>
+        </button>
+      </section>
+
+      <section class="screen" id="truth-screen" aria-label="情侣真心话">
+        <header class="sub-header"><button class="back" data-go="home-screen">←</button><div><p>DEEP TALK</p><h2>情侣真心话</h2></div><button class="ghost" id="truth-reset">重置</button></header>
+        <div class="truth-stage">
+          <div class="pointer">◆</div>
+          <div class="wheel-wrap" aria-label="真心话随机轮盘">
+            <div class="wheel" id="truth-wheel">
+              <span>今</span><span>我</span><span>们</span><span>真</span><span>心</span><span>话</span>
+              <i>♡</i>
+            </div>
+          </div>
+          <button class="primary spin-button" id="spin-truth">开始转动</button>
+          <article class="prompt-card truth-prompt" id="truth-prompt" aria-live="polite">
+            <p class="prompt-label">转动轮盘，遇见一个问题</p>
+            <h3>今晚，最想让对方知道什么？</h3>
+          </article>
+          <div class="prompt-actions" id="truth-actions" hidden>
+            <button class="secondary" id="skip-truth">跳过</button>
+            <button class="primary compact" id="again-truth">再转一次</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="cards-screen" aria-label="情侣卡牌">
+        <header class="sub-header"><button class="back" data-go="home-screen">←</button><div><p>DO IT TOGETHER</p><h2>情侣卡牌</h2></div><span class="header-space"></span></header>
+        <div class="level-picker" id="level-picker" aria-label="卡牌等级"></div>
+        <p class="level-hint" id="level-hint">选择一个等级，抽取行动任务</p>
+        <div class="action-stage">
+          <article class="prompt-card action-prompt" id="action-prompt">
+            <span class="card-shine">✦</span>
+            <p class="prompt-label">准备好一起玩了吗？</p>
+            <h3>抽一张属于你们的行动卡</h3>
+          </article>
+          <button class="primary" id="draw-card">抽一张卡</button>
+          <div class="prompt-actions" id="card-actions" hidden>
+            <button class="secondary" id="skip-card">跳过</button>
+            <button class="primary compact" id="done-card">完成啦</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="chess-screen" aria-label="情侣飞行棋">
+        <header class="sub-header"><button class="back" data-go="home-screen">←</button><div><p>FLY TOGETHER</p><h2>情侣飞行棋</h2></div><button class="ghost" id="restart-chess">重开</button></header>
+        <div class="chess-intro"><span>✈</span> 100 格星空航线，安全格只有 5 处；其余落点都要完成任务。</div>
+        <div class="chess-board" id="chess-board" aria-label="飞行棋棋盘"></div>
+        <article class="chess-message" id="chess-message" aria-live="polite">轮到 <b class="coral">A</b> 掷骰子</article>
+        <div class="player-dock">
+          <div class="player player-a"><span class="plane">✈</span><b>玩家 A</b><small id="a-status">在机场</small></div>
+          <button class="dice" id="roll-dice" aria-label="掷骰子">⚄</button>
+          <div class="player player-b"><span class="plane">✈</span><b>玩家 B</b><small id="b-status">在机场</small></div>
+        </div>
+      </section>
+
+      <section class="screen" id="library-screen" aria-label="内容库">
+        <header class="sub-header"><button class="back" data-go="home-screen">←</button><div><p>MAKE IT YOURS</p><h2>内容库</h2></div><span class="header-space"></span></header>
+        <p class="library-copy">内置内容与新增内容都会在本机保存，不会上传。</p>
+        <div class="library-actions">
+          <button class="primary small-primary" id="show-manual">＋ 手动新建</button>
+          <button class="secondary" id="show-import">⇩ 粘贴 JSON 导入</button>
+          <button class="secondary" id="show-levels">管理等级</button>
+        </div>
+        <div class="global-search"><span>⌕</span><input id="library-search" type="search" placeholder="模糊搜索所有题目、任务、题库" /></div>
+        <section class="search-results" id="search-results" hidden></section>
+        <section class="pack-list" id="pack-list" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <div class="modal" id="manual-modal" hidden>
+      <div class="sheet">
+        <div class="sheet-head"><h2>手动新建</h2><button class="close-modal" data-close="manual-modal">×</button></div>
+        <form id="manual-form">
+          <label>内容类型<select id="manual-type"><option value="truth">真心话</option><option value="action_card">情侣卡牌</option><option value="chess_event">飞行棋事件</option></select></label>
+          <label id="manual-level-field">卡牌等级<select id="manual-level"><option value="1">Lv.1 轻松破冰</option><option value="2">Lv.2 甜蜜互动</option><option value="3">Lv.3 默契挑战</option><option value="4">Lv.4 心动冒险</option><option value="5">Lv.5 私密挑战</option></select></label>
+          <label id="manual-effect-field" hidden>事件类型<select id="manual-effect"><option value="task">落点行动任务</option></select></label>
+          <label>题库名称（可选）<input id="manual-pack" maxlength="24" placeholder="例如：我们的周末" /></label>
+          <label>内容<textarea id="manual-text" maxlength="180" required placeholder="写下一道问题、一个行动任务或飞行棋事件…"></textarea></label>
+          <button class="primary full" type="submit">保存到内容库</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="import-modal" hidden>
+      <div class="sheet import-sheet">
+        <div class="sheet-head"><h2>JSON 导入</h2><button class="close-modal" data-close="import-modal">×</button></div>
+        <p class="sheet-copy">粘贴 JSON 后先校验，再确认导入。重复内容会自动跳过。</p>
+        <textarea id="json-input" class="json-input" spellcheck="false" placeholder='{"name":"我的题库","items":[{"type":"truth","text":"..."}]}'></textarea>
+        <div class="import-result" id="import-result" hidden></div>
+        <button class="secondary full" id="parse-json">解析内容</button>
+        <button class="primary full" id="confirm-import" hidden>确认导入</button>
+      </div>
+    </div>
+
+    <div class="modal" id="content-items-modal" hidden>
+      <div class="sheet items-sheet">
+        <div class="sheet-head"><div><p class="prompt-label">内容维护</p><h2 id="items-title">题库内容</h2></div><button class="close-modal" data-close="content-items-modal">×</button></div>
+        <div class="items-toolbar">
+          <input id="content-search" type="search" placeholder="搜索题目或任务" />
+          <button class="secondary restore-builtin" id="restore-builtin" hidden>恢复内置</button>
+        </div>
+        <p class="items-count" id="items-count"></p>
+        <div class="content-items" id="content-items"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="edit-content-modal" hidden>
+      <div class="sheet">
+        <div class="sheet-head"><h2>编辑内容</h2><button class="close-modal" data-close="edit-content-modal">×</button></div>
+        <form id="edit-content-form">
+          <input id="edit-content-id" type="hidden" />
+          <label>内容类型<select id="edit-content-type"><option value="truth">真心话</option><option value="action_card">情侣卡牌</option><option value="chess_event">飞行棋行动</option></select></label>
+          <label id="edit-level-field">卡牌等级<select id="edit-content-level"><option value="1">Lv.1 轻松破冰</option><option value="2">Lv.2 甜蜜互动</option><option value="3">Lv.3 默契挑战</option><option value="4">Lv.4 心动冒险</option><option value="5">Lv.5 私密挑战</option></select></label>
+          <label>内容<textarea id="edit-content-text" maxlength="180" required></textarea></label>
+          <button class="primary full" type="submit">保存修改</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="levels-modal" hidden>
+      <div class="sheet levels-sheet">
+        <div class="sheet-head"><div><p class="prompt-label">情侣卡牌</p><h2>等级管理</h2></div><button class="close-modal" data-close="levels-modal">×</button></div>
+        <p class="sheet-copy">等级名称可随时修改；只有没有行动卡的等级才能删除。</p>
+        <form class="add-level-form" id="add-level-form"><input id="new-level-name" maxlength="16" required placeholder="例如：热恋挑战" /><button class="primary" type="submit">新增</button></form>
+        <div class="level-config-list" id="level-config-list"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="event-modal" hidden>
+      <div class="sheet event-sheet"><p class="prompt-label">飞行棋事件</p><h2 id="event-title">心动事件</h2><p id="event-text"></p><button class="primary full" id="close-event">继续游戏</button></div>
+    </div>
+
+    <script src="content-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

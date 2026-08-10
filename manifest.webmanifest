@@ -1,0 +1,9 @@
+{
+  "name": "心动小宇宙",
+  "short_name": "心动小宇宙",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8f7",
+  "theme_color": "#fff8f7"
+}

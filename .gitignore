@@ -1,0 +1,15 @@
+node_modules/
+www/
+
+# Android / Gradle build outputs and local machine configuration
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.jks
+
+# OS and editor files
+.DS_Store
+.idea/
+*.iml

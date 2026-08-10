@@ -1,0 +1,16 @@
+{
+  "name": "heart-universe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "离线情侣互动应用的 Android 容器",
+  "scripts": {
+    "web:prepare": "rm -rf www && mkdir www && cp index.html styles.css app.js content-data.js manifest.webmanifest service-worker.js www/",
+    "android:sync": "npm run web:prepare && npx cap sync android",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0"
+  }
+}
